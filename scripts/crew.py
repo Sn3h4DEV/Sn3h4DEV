@@ -289,7 +289,7 @@ class Fig:
             "danceA": ("M9 13L2 12 0 5 M9 13L14 18 21 17", "M9 24L4 30 1 38 M9 24L15 28 18 25"),
             "danceB": ("M9 13L3 18 -2 16 M9 13L15 10 18 4", "M9 24L3 28 0 25 M9 24L14 32 17 38"),
             "sitfloor": (relaxed, "M9 24L18 18 23 24H25 M9 24L16 24 22 25"),
-            "sleep": ("M9 13L13 17 16 14 M9 13L11 18 16 15", "M9 24L18 20 23 25 M9 24L15 25 21 25"),
+
             "sitedge": (relaxed, "M9 24H17L18 32H21 M9 24L14 26 14 34H17"),
         }
         modes = sorted(self.M + [(LOOP, self.M[-1][1] if self.M else "idle")])
@@ -311,12 +311,21 @@ class Fig:
                 limbs = (swing(arm, "9 13", 11, 0) + swing(leg, "9 24", 17, -.43)
                          + swing(arm, "9 13", 11, -.43) + swing(leg, "9 24", 17, 0))
                 figure = torso + '<path d="M9 10.3 Q9.5 18 9 24"/>' + limbs + '</g>'
-            lift = {"sitfloor": 14, "sleep": 14, "sitedge": 15, "crouch": 8}.get(mode, 0)
+            if mode == "sleep":
+                figure = (
+                    f'<g aria-label="Lying asleep" fill="none" stroke="{ink}" stroke-width=".85" '
+                    'stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision">'
+                    '<circle cx="14" cy="-5.3" r="4.5"/>'
+                    '<path d="M14 -9.8q1 -1.5 2 -1 M12 -6q.7 .8 1.4 0 M15 -6q.7 .8 1.4 0 '
+                    'M13 -3.6q1 .8 2 0 M9.6 -4.5Q4 -3 -4 -3.4 '
+                    'M8 -4.4L5 -6.5 1 -4.8 M7 -4L3 -2 0 -2.3 '
+                    'M-4 -3.4L-10 -6 -17 -1.5 -19 -1.5 M-4 -3.4L-11 -1 -20 -1"/></g>'
+                )
+            lift = {"sitfloor": 14, "sitedge": 15, "crouch": 8}.get(mode, 0)
             name = f"{k}pose{mode}"
             css += frames(name, modes, lambda value, pose=mode: f"opacity:{int(value == pose)}")
             layers.append(f'<g {anim(name, "step-end")}><g transform="translate(0 {lift})">{figure}</g></g>')
         person = "".join(layers)
-
         g = (f'<g transform="translate({self.x0:.1f} {self.ground:.1f}) scale({self.scale})">'
              f'<g class="figin" shape-rendering="crispEdges"><g {anim(k + "X")}><g {anim(k + "J")}><g {anim(k + "F")}>'
              f'{person}</g></g></g></g></g>')
@@ -410,13 +419,12 @@ class Prop:
         css = f"@keyframes {k}{{{body}}}"
         style = f'style="opacity:0;animation:{k} {LOOP}s ease-in-out {START:.1f}s infinite"'
         if self.kind == "box":
-            shape = (px([(c, r) for r in (5, 6, 7) for c in range(2, 6)]) +
-                     px([(3, 5), (4, 5)], card_fill, cls=""))
-            shape = f'<g transform="translate(0 {P:.2f})">{shape}</g>'
+            # Keep the base on the scene floor as the parcel gets smaller.
+            shape = '<path class="af" d="M-4 -6h3v2h2v-2h3v6h-8z"/>'
         elif self.kind == "z":
-            shape = '<g class="af">' + "".join(
-                f'<rect x="{x * 2.6 - 5.2:.1f}" y="{y * 2.6 - 5.2:.1f}" width="2.7" height="2.7"/>'
-                for x, y in [(0, 0), (1, 0), (2, 0), (3, 0), (2, 1), (1, 2), (0, 3), (1, 3), (2, 3), (3, 3)]) + "</g>"
+            shape = ('<g class="af" font-family="Arial,sans-serif" font-weight="600" '
+                     'shape-rendering="geometricPrecision"><text x="-3" y="0" font-size="6">z</text>'
+                     '<text x="1" y="-2" font-size="7">z</text></g>')
         else:
             shape = '<g class="af">' + "".join(
                 f'<rect x="{x - 1.2:.1f}" y="{y - 1.2:.1f}" width="2.4" height="2.4"/>'
@@ -596,7 +604,7 @@ def scene_nap(lo, hi, ground, s=1.05):
     x = (lo + hi) / 2
     f = Fig(x, ground, scale=s)
     f.sit(7.0, edge=False, swing=False, base=SLEEP)
-    zs = [snore(x + 16 * s, ground - 30 * s, t, s) for t in (1.0, 2.6, 4.2, 5.8)]
+    zs = [snore(x + 17 * s, ground - 11 * s, t, s) for t in (1.0, 2.6, 4.2, 5.8)]
     f.go(CHEER, .4).wait(1.0)
     f.go(STAND, .3)
     f.walk((hi - lo) / 2 - 10, speed=40)
@@ -605,7 +613,7 @@ def scene_nap(lo, hi, ground, s=1.05):
     f.turn(1)
     t0 = f.t
     f.sit(max(0, LOOP - f.t - 1.0), edge=False, swing=False, base=SLEEP)
-    zs += [snore(x + 16 * s, ground - 30 * s, t, s) for t in (t0 + 1.0, t0 + 2.6) if t + 1.6 < LOOP]
+    zs += [snore(x + 17 * s, ground - 11 * s, t, s) for t in (t0 + 1.0, t0 + 2.6) if t + 1.6 < LOOP]
     return [f], zs, {}
 
 
