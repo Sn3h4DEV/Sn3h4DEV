@@ -66,7 +66,6 @@ ICONS = {
     "star": '<path d="M0.00 -6.40 L1.70 -2.35 L6.09 -1.98 L2.76 0.90 L3.76 5.18 L0.00 2.90 L-3.76 5.18 L-2.76 0.90 L-6.09 -1.98 L-1.70 -2.35Z"/>',
     "pr": '<circle cx="-4" cy="-5" r="1.8"/><circle cx="-4" cy="5" r="1.8"/><circle cx="4" cy="5" r="1.8"/><path d="M-4 -3.2V3.2M4 3.2V-1.8Q4 -5 1 -5H-.4M1.2 -6.8-.6 -5l1.8 1.8"/>',
     "merge": '<circle cx="-3.6" cy="-4.4" r="1.6"/><circle cx="-3.6" cy="4.4" r="1.6"/><circle cx="3.6" cy="1" r="1.6"/><path d="M-3.6 -2.8v5.6M-3.6 -2.6c0 2.4 2 3.6 5.6 3.6"/>',
-    "review": '<path d="M-7.2 0Q0 -8.2 7.2 0Q0 8.2-7.2 0Z"/><circle r="2.2"/>',
     "commit": '<circle r="3"/><path d="M-7.5 0H-3M3 0H7.5"/>',
     "issue": '<circle r="6"/><path d="M0 -3V.7M0 3.1v.2"/>',
     "repo": '<path d="M-5 6V-5.4Q-5 -6.5-3.9 -6.5H5.5V4.4H-3.5Q-5 4.4-5 6ZM-1.8 4.4V7.6L-.6 6.7.6 7.6V4.4"/>',
@@ -206,7 +205,6 @@ def fetch():
         "prs": len(prs),
         "open": sum(p["state"] == "open" for p in prs),
         "merged": sum(merged_by_repo.values()),
-        "reviews": search_count(f"reviewed-by:{LOGIN}+type:pr+-author:{LOGIN}"),
         "issues": search_count(f"author:{LOGIN}+type:issue"),
         "commits": search_count(f"author:{LOGIN}", kind="commits"),
         "repos_contributed": len(by_repo),
@@ -450,7 +448,6 @@ def heatmap_card(t, d, w=840, weeks=None, per_row=5):
     nums = [
         (pad3(d["total"]), "Contributions"),
         (pad3(d["merged"]), "PRs merged"),
-        (pad3(d["reviews"]), "PRs reviewed"),
         (pad3(d["longest"]), "Longest streak"),
         (pad3(d["current"]), "Current streak"),
     ]
@@ -510,7 +507,6 @@ def stat_list(t, d, x, y, right):
         ("commit", "Commits", d["commits"]),
         ("pr", "Pull requests", d["prs"]),
         ("merge", "Merged", d["merged"]),
-        ("review", "Reviews", d["reviews"]),
         ("issue", "Issues", d["issues"]),
         ("repo", "Repos contributed to", d["repos_contributed"]),
     ]
@@ -520,22 +516,6 @@ def stat_list(t, d, x, y, right):
                 f'<text x="{x + 22}" y="{ry}" font-size="12.5" fill="{t["muted"]}">{esc(k)}</text>'
                 f'<text x="{right}" y="{ry}" class="mono" font-size="12.5" font-weight="600" fill="{t["text"]}" text-anchor="end">{fmt(v)}</text></g>')
     return out
-
-
-def merge_ring(t, d, cx, title_y, cy, r=48):
-    decided = d["prs"] - d["open"]
-    rate = d["merged"] / decided if decided else 0
-    circ = 2 * math.pi * r
-    target = circ * (1 - rate)
-    out = f'<text x="{cx}" y="{title_y}" font-size="13" font-weight="650" fill="{t["text"]}" text-anchor="middle">Merge rate</text>'
-    out += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{t["faint"]}" stroke-width="8"/>'
-    out += (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" class="as" stroke-width="8" stroke-linecap="round" '
-            f'stroke-dasharray="{circ:.1f}" transform="rotate(-90 {cx} {cy})" style="stroke-dashoffset:{circ:.1f};'
-            f'animation:as {DRIFT}s ease-in-out infinite,ring 1.4s cubic-bezier(.2,.7,.2,1) .3s forwards"/>')
-    out += f'<g class="in" {delay(.6)}><text x="{cx}" y="{cy + 8}" font-size="24" font-weight="700" fill="{t["text"]}" text-anchor="middle">{round(rate * 100)}%</text></g>'
-    out += f'<text x="{cx}" y="{cy + r + 24}" class="mono" font-size="10.5" fill="{t["muted"]}" text-anchor="middle">{d["merged"]} of {decided} PRs · {d["open"]} open</text>'
-    css = f"@keyframes ring{{to{{stroke-dashoffset:{target:.1f}}}}}"
-    return out, css
 
 
 def month_bars(t, d, x0, title_y, base, bw, gap):
@@ -566,24 +546,17 @@ def month_bars(t, d, x0, title_y, base, bw, gap):
 
 def stats_card(t, d, w=840):
     crew.Fig.n = crew.Prop.n = 0
-    if w >= 840:
-        h = 236
-        ring, rcss = merge_ring(t, d, 380, 40, 128)
-        bars, bcss = month_bars(t, d, 478, 40, 200, 22, 6)
-        body = stat_list(t, d, 24, 40, 260) + ring + bars
-    elif w >= 600:
-        h = 456
-        ring, rcss = merge_ring(t, d, round(w * .74), 40, 128)
-        bw = 38
-        bars, bcss = month_bars(t, d, 24, 262, 420, bw, (w - 48 - 12 * bw) / 11)
-        body = stat_list(t, d, 24, 40, round(w * .48)) + ring + bars
-    else:
-        h = 646
-        ring, rcss = merge_ring(t, d, w / 2, 250, 330, 46)
-        bw = 20
-        bars, bcss = month_bars(t, d, 24, 452, 610, bw, (w - 48 - 12 * bw) / 11)
-        body = stat_list(t, d, 24, 40, w - 24) + ring + bars
-    return svg(w, h + ROW_PAD, t, card(w, h, t) + body, rcss + bcss)
+    wide = w >= 600
+    right = round(w * .38) if wide else w - 24
+    x = right + 44 if wide else 24
+    title_y = 40 if wide else 218
+    base = title_y + 140
+    step = (w - 24 - x) / 12
+    bars, css = month_bars(t, d, x, title_y, base, step * .76, step * .24)
+    h = base + 36
+    body = stat_list(t, d, 24, 40, right) + bars
+    return svg(w, h + ROW_PAD, t, card(w, h, t) + body, css)
+
 
 
 STACK_ICONS = json.loads((Path(__file__).parent / "stack_icons.json").read_text())
@@ -698,7 +671,7 @@ def readme(d):
 
 def cards(d, w, tile):
     files = {
-        "activity": lambda t: heatmap_card(t, d, w, weeks=26 if w < 600 else None, per_row=3 if w < 600 else 5),
+        "activity": lambda t: heatmap_card(t, d, w, weeks=26 if w < 600 else None, per_row=2 if w < 600 else 4),
         "stats": lambda t: stats_card(t, d, w),
         "langs": lambda t: langs_card(t, d, w, per_row=None if w >= 840 else 5 if w < 600 else 8),
     }
