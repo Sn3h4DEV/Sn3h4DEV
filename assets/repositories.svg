@@ -1,0 +1,44 @@
+﻿<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1060 262' font-family='Segoe UI,Arial,sans-serif'><rect x='.5' y='.5' width='1059' height='261' fill='#161b22' stroke='#303741'/><text x='30' y='49' font-size='17' text-anchor='start' font-weight='700' fill='#e6edf3'>GitHub stats</text>
+<text x='420' y='49' font-size='17' text-anchor='start' font-weight='700' fill='#e6edf3'>Merge rate</text>
+<text x='603' y='49' font-size='17' text-anchor='start' font-weight='700' fill='#e6edf3'>Contributions by month</text>
+<text x='30' y='90' font-size='16' text-anchor='start' font-weight='400' fill='#919ba6'>Public repositories</text>
+<text x='327' y='90' font-size='16' text-anchor='end' font-weight='700' fill='#e6edf3'>6</text>
+<text x='30' y='122' font-size='16' text-anchor='start' font-weight='400' fill='#919ba6'>Pull requests</text>
+<text x='327' y='122' font-size='16' text-anchor='end' font-weight='700' fill='#e6edf3'>3</text>
+<text x='30' y='154' font-size='16' text-anchor='start' font-weight='400' fill='#919ba6'>Merged</text>
+<text x='327' y='154' font-size='16' text-anchor='end' font-weight='700' fill='#e6edf3'>1</text>
+<text x='30' y='186' font-size='16' text-anchor='start' font-weight='400' fill='#919ba6'>PRs reviewed</text>
+<text x='327' y='186' font-size='16' text-anchor='end' font-weight='700' fill='#e6edf3'>0</text>
+<text x='30' y='218' font-size='16' text-anchor='start' font-weight='400' fill='#919ba6'>Issues opened</text>
+<text x='327' y='218' font-size='16' text-anchor='end' font-weight='700' fill='#e6edf3'>0</text>
+<circle cx='464' cy='154' r='60' fill='none' stroke='#2b323c' stroke-width='10'/><circle cx='464' cy='154' r='60' pathLength='100' transform='rotate(-90 464 154)' fill='none' stroke='#e6edf3' stroke-width='10' stroke-linecap='round' stroke-dasharray='33.33 100'/>
+<text x='464' y='164' font-size='30' text-anchor='middle' font-weight='700' fill='#e6edf3'>33%</text>
+<rect x='603' y='212' width='24' height='1' fill='#c3c9d1'/>
+<text x='615' y='234' font-size='12' text-anchor='middle' font-weight='400' fill='#919ba6'>J</text>
+<rect x='638' y='212' width='24' height='1' fill='#c3c9d1'/>
+<text x='650' y='234' font-size='12' text-anchor='middle' font-weight='400' fill='#919ba6'>F</text>
+<rect x='673' y='212' width='24' height='1' fill='#c3c9d1'/>
+<text x='685' y='234' font-size='12' text-anchor='middle' font-weight='400' fill='#919ba6'>M</text>
+<rect x='708' y='212' width='24' height='1' fill='#c3c9d1'/>
+<text x='720' y='234' font-size='12' text-anchor='middle' font-weight='400' fill='#919ba6'>A</text>
+<rect x='743' y='168' width='24' height='45' fill='#c3c9d1'/>
+<text x='755' y='234' font-size='12' text-anchor='middle' font-weight='400' fill='#919ba6'>M</text>
+<text x='755' y='162' font-size='12' text-anchor='middle' font-weight='400' fill='#e6edf3'>5</text>
+<rect x='778' y='177' width='24' height='36' fill='#c3c9d1'/>
+<text x='790' y='234' font-size='12' text-anchor='middle' font-weight='400' fill='#919ba6'>J</text>
+<text x='790' y='171' font-size='12' text-anchor='middle' font-weight='400' fill='#e6edf3'>4</text>
+<rect x='813' y='212' width='24' height='1' fill='#c3c9d1'/>
+<text x='825' y='234' font-size='12' text-anchor='middle' font-weight='400' fill='#919ba6'>J</text>
+<rect x='848' y='212' width='24' height='1' fill='#c3c9d1'/>
+<text x='860' y='234' font-size='12' text-anchor='middle' font-weight='400' fill='#919ba6'>A</text>
+<rect x='883' y='177' width='24' height='36' fill='#c3c9d1'/>
+<text x='895' y='234' font-size='12' text-anchor='middle' font-weight='400' fill='#919ba6'>S</text>
+<text x='895' y='171' font-size='12' text-anchor='middle' font-weight='400' fill='#e6edf3'>4</text>
+<rect x='918' y='96' width='24' height='117' fill='#c3c9d1'/>
+<text x='930' y='234' font-size='12' text-anchor='middle' font-weight='400' fill='#919ba6'>O</text>
+<text x='930' y='90' font-size='12' text-anchor='middle' font-weight='400' fill='#e6edf3'>13</text>
+<rect x='953' y='212' width='24' height='1' fill='#c3c9d1'/>
+<text x='965' y='234' font-size='12' text-anchor='middle' font-weight='400' fill='#919ba6'>N</text>
+<rect x='988' y='186' width='24' height='27' fill='#c3c9d1'/>
+<text x='1000' y='234' font-size='12' text-anchor='middle' font-weight='400' fill='#919ba6'>D</text>
+<text x='1000' y='180' font-size='12' text-anchor='middle' font-weight='400' fill='#e6edf3'>3</text></svg>
